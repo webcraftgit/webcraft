@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Weturn Studio: karta handlowca</title>
+<style>
+@font-face{font-family:"Clash";src:url("../../app/fonts/ClashDisplay-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Clash";src:url("../../app/fonts/ClashDisplay-Semibold.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"InterX";src:url("../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"InterX";src:url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#05080F;--soft:#0C1424;--ink:#0B1220;--mut:#4B5B73;--line:#D9E2EE;--tint:#F3F7FB;--sky:#0EA5E9;--green:#059669;--green-l:#34D399}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"InterX",Arial,sans-serif;font-size:8.7pt;line-height:1.36;color:var(--ink)}
+.page{width:210mm;height:297mm;padding:12mm 14mm 11mm;position:relative;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+h1,h2,h3{font-family:"Clash","InterX",sans-serif;font-weight:600;letter-spacing:-.01em}
+h2{font-size:14pt;margin:0 0 3mm;display:flex;align-items:center;gap:2.5mm}
+h2:before{content:"";width:3mm;height:3mm;background:var(--green-l);border-radius:50%;flex:none}
+h3{font-size:10.5pt;margin-bottom:1mm}
+p{margin-bottom:2mm}
+.band{background:var(--bg);color:#E8F1FA;margin:-12mm -14mm 5mm;padding:9mm 14mm 6mm;position:relative}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.2mm;background:linear-gradient(90deg,var(--green-l),var(--sky))}
+.band .brand{font-family:"Clash";font-weight:600;font-size:11pt;color:var(--green-l);letter-spacing:.04em;text-transform:uppercase}
+.band h1{font-size:20pt;line-height:1.12;margin:2mm 0 2.5mm;max-width:150mm}
+.band h1 em{font-style:normal;color:var(--green-l)}
+.band p{color:#9FB2CC;max-width:150mm;margin:0;font-size:10pt}
+.mini{display:flex;gap:3mm;margin:0 0 4mm}
+.mini div{flex:1;border:1px solid var(--line);border-radius:3mm;padding:2mm 3mm;background:var(--tint)}
+.mini b{font-family:"Clash";font-size:13pt;display:block;color:var(--green)}
+.mini span{color:var(--mut);font-size:8.4pt}
+table{width:100%;border-collapse:collapse;font-size:8.1pt}
+th,td{border:1px solid var(--line);padding:1.3mm 2mm;text-align:left;vertical-align:top}
+th{background:var(--bg);color:#E8F1FA;font-family:"Clash";font-weight:600;font-size:9.4pt}
+th small{display:block;font-family:"InterX";font-weight:400;color:#9FB2CC;font-size:7.6pt}
+td:first-child{font-weight:600;background:var(--tint);width:26mm}
+th.hl{background:var(--green);color:#fff}
+th.hl small{color:#D1FAE5}
+td.price{font-weight:700;font-size:10pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:2.6mm 3.4mm;background:#fff}
+.card.dark{background:var(--bg);color:#E8F1FA;border-color:var(--bg)}
+.card.dark h3{color:var(--green-l)}
+.card.green{background:#E8FAF3;border-color:#A7E8CF}
+ul{padding-left:4.2mm;margin-bottom:1.5mm}
+li{margin-bottom:.8mm}
+.sp{margin-top:3.5mm}
+.note{font-size:8.2pt;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.step{border-top:2mm solid var(--green-l);background:var(--tint);padding:3mm;border-radius:0 0 2.5mm 2.5mm}
+.step b{font-family:"Clash";font-size:10pt;display:block}
+.step i{font-style:normal;color:var(--green);font-weight:700;font-size:8.4pt}
+.step span{display:block;color:var(--mut);font-size:8.2pt;margin-top:1mm}
+.q{margin-bottom:2mm;break-inside:avoid}
+.q b{display:block;font-size:8.8pt}
+.q span{display:block;color:#243247}
+.q b:before{content:"„";color:var(--green)}
+.q b:after{content:"”";color:var(--green)}
+.tag{display:inline-block;font-size:7.6pt;font-weight:700;padding:.4mm 2mm;border-radius:5mm;background:var(--green-l);color:#05301F;vertical-align:middle;margin-left:1.5mm}
+.foot{position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--mut);border-top:1px solid var(--line);padding-top:2mm}
+.ct{display:flex;gap:6mm;flex-wrap:wrap;font-weight:600}
+.ct span{color:#9FB2CC;font-weight:400}
+.rule{color:#B91C1C;font-weight:700}
+.gl{column-count:2;column-gap:5mm;font-size:8pt;line-height:1.3}
+.gl div{margin-bottom:1.2mm;break-inside:avoid}
+.gl b{color:var(--green)}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="band">
+    <div class="brand">Weturn Studio · Warszawa</div>
+    <h1>Strony internetowe, które zamieniają wyświetlenia w <em>sprzedaż</em>.</h1>
+    <p>Autorski projekt, teksty piszemy za klienta, start w tydzień lub dwa, stała cena ustalona przed pracą.</p>
+  </div>
+
+  <div class="mini">
+    <div><b>od 3 500 zł</b><span>stała cena netto, pakiet Start</span></div>
+    <div><b>5–10 dni</b><span>robocze, nasze; zegar staje, gdy czekamy na klienta</span></div>
+    <div><b>50 / 50</b><span>50% na start, 50% przy uruchomieniu</span></div>
+    <div><b>0 zł</b><span>za teksty: piszemy je za klienta</span></div>
+  </div>
+
+  <h2>Pakiety i ceny (netto)</h2>
+  <table>
+    <tr>
+      <th></th>
+      <th>Start<small>1 strona</small></th>
+      <th class="hl">Podstawa<small>najczęściej wybierany</small></th>
+      <th>Biznes<small>pełna strona</small></th>
+      <th>Premium<small>3D i ruch</small></th>
+    </tr>
+    <tr><td>Cena</td><td class="price">3 500 zł<br><span class="note">stała</span></td><td class="price" style="background:#E8FAF3">5 500 zł<br><span class="note">stała</span></td><td class="price">od 9 900 zł<br><span class="note">zwykle do 16 000 zł</span></td><td class="price">od 19 900 zł<br><span class="note">zwykle do 36 000 zł</span></td></tr>
+    <tr><td>Czas</td><td>1 tydzień (5 dni rob.)</td><td style="background:#E8FAF3">~1 tydzień (5 dni rob.)</td><td>2 tygodnie (10 dni rob.)</td><td>2 tygodnie (10 dni rob.), priorytet</td></tr>
+    <tr><td>Zakres</td><td>1 strona (one-pager)</td><td style="background:#E8FAF3">do 4 podstron: Start / Usługi / O nas / Kontakt</td><td>do 7 podstron</td><td>do 7 podstron + do 2 scen 3D / WebGL</td></tr>
+    <tr><td>Języki</td><td>1</td><td style="background:#E8FAF3">1</td><td>2 w cenie (np. PL + EN)</td><td>2 w cenie</td></tr>
+    <tr><td>Dla wszystkich</td><td colspan="4">Indywidualny projekt (nie szablon), ruch i mikrointerakcje, teksty i struktura napisane za klienta, formularz podłączony do skrzynki klienta, analityka + checklista startowa.</td></tr>
+    <tr><td>Dodatkowo</td><td>—</td><td style="background:#E8FAF3">1 runda poprawek</td><td>Panel edycji treści, pomiar ścieżki klienta + raport po starcie, techniczne SEO</td><td>Jak Biznes + projekt scrolla i interakcji na miarę, budżet wydajności</td></tr>
+    <tr><td>Rundy poprawek</td><td>1 kierunek, 2 strona główna</td><td style="background:#E8FAF3">1 na całą stronę</td><td>1 / 2 / 2 (kierunek, strona główna, cała strona)</td><td>2 / 3 / 2</td></tr>
+    <tr><td>Błędy po starcie</td><td>naprawa gratis 14 dni</td><td style="background:#E8FAF3">gratis 14 dni</td><td>gratis 30 dni</td><td>gratis 30 dni</td></tr>
+  </table>
+  <p class="note" style="margin-top:1.5mm">Biznes i Premium: cena „od” to realny punkt startowy. Klient bez tekstów: „część gotowa” +8%, „od zera” +18% (copywriting). Wycena nie przekracza górnej granicy bez rozmowy o zakresie. Start i Podstawa: stała cena, bez dopłat.</p>
+
+  <div class="two sp">
+    <div class="card green">
+      <h3>Opieka nad stroną: 149 zł / mies. netto <span class="tag">opcjonalnie</span></h3>
+      <ul style="margin:0">
+        <li>Hosting, domena i SSL pod kontrolą</li>
+        <li>Aktualizacje, kopie zapasowe, poprawki bezpieczeństwa</li>
+        <li>Monitoring dostępności i szybkości</li>
+        <li>Zmiany za klienta (teksty, zdjęcia, ceny): do ~1 h mies.</li>
+      </ul>
+      <p class="note" style="margin:1mm 0 0">Rozliczenie miesięczne, rezygnacja w każdej chwili. Większe zmiany wyceniamy osobno, przed pracą.</p>
+    </div>
+    <div class="card">
+      <h3>Poza pakietem</h3>
+      <ul style="margin:0">
+        <li><b>Stawka godzinowa: 200 zł/h</b></li>
+        <li><b>Logo: od 1 000 zł</b>: osobne zlecenie i termin, nie opóźnia strony.</li>
+        <li><b>Zdjęcia: nie oferujemy.</b> Dostarcza klient. Bez zdjęć: projekt oparty na typografii, kolorze i ruchu.</li>
+        <li><b>Zaawansowane strony i sklepy:</b> logowanie i konta użytkowników, baza danych, sklep internetowy, płatności online. Wycena indywidualna, osobny harmonogram (ok. 3–5 tygodni).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot"><span>Weturn Studio · weturnstudio.app</span><span>Strona 1 z 3 · ceny netto, zgodne ze stroną na 2026-11-18</span></div>
+</section>
+
+<section class="page">
+  <h2>Jak wygląda współpraca</h2>
+  <div class="steps">
+    <div class="step"><b>1. Analiza</b><i>~1 dzień</i><span>Rozmowa wstępna (~30 min), ankieta o firmie. Efekt: struktura i plan treści.</span></div>
+    <div class="step"><b>2. Projekt</b><i>~1 dzień</i><span>Propozycje stylu, pierwszy ekran, ruch. Efekt: interaktywny prototyp.</span></div>
+    <div class="step"><b>3. Wdrożenie</b><i>~6 dni (Biznes)</i><span>Budowa i testy na prawdziwych urządzeniach.</span></div>
+    <div class="step"><b>4. Start</b><i>~2 dni</i><span>Uruchomienie, analityka od pierwszego dnia, raport po starcie.</span></div>
+  </div>
+  <p class="note" style="margin-top:1.5mm">Czasy z typowego projektu Biznes. Start i Podstawa: ok. 5 dni roboczych (1 kickoff i teksty, 2 wybór stylu, 3 budowa, 4 podgląd i runda poprawek, 5 kontrola jakości, płatność końcowa, start).</p>
+
+  <div class="two sp">
+    <div class="card dark">
+      <h3>Czego potrzebujemy od klienta</h3>
+      <ul style="margin:0 0 1mm">
+        <li>~30 minut na rozmowę wstępną</li>
+        <li>Krótka ankieta o firmie (oferta, klienci, ceny, ton)</li>
+        <li>Logo (SVG lub PNG wysokiej jakości) i zdjęcia</li>
+        <li>Przed startem: dostęp do domeny i skrzynka na formularz</li>
+      </ul>
+      <p style="margin:0;font-size:8.2pt;color:#9FB2CC">Teksty piszemy my, klient zatwierdza je pierwszego dnia. Brak logo: nazwa firmy krojem strony. Brak zdjęć: typografia i ruch.</p>
+    </div>
+    <div class="card">
+      <h3>Termin i jego warunek</h3>
+      <p style="margin:0 0 1mm">Terminy liczymy w <b>naszych dniach roboczych od rozpoczęcia</b>. Zegar <b>staje</b>, gdy czekamy na klienta (treści, logo, zdjęcia, opinia), a dni oczekiwania doliczamy na wierzch.</p>
+      <p style="margin:0"><b>Powiedz klientowi:</b> „Odpowiadaj w ciągu dnia, a strona działa w dwa tygodnie.” Postęp widzi w prywatnym panelu (link, bez konta).</p>
+    </div>
+  </div>
+
+  <h2 class="sp">Płatność, poprawki, zmiany</h2>
+  <div class="two">
+    <div class="card">
+      <ul style="margin:0">
+        <li><b>50%</b> na start, <b>50%</b> przy uruchomieniu. Nigdy całość z góry. Bez odsetek.</li>
+        <li>Premium: możliwy podział na więcej etapów.</li>
+        <li>Wycena stała, rozpisana pozycjami: klient tnie zakres, nie jakość.</li>
+        <li>Domena zawsze na klienta. Może też przenieść projekt na własne konta.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul style="margin:0">
+        <li>Klient zatwierdza etapy (styl, strona główna, cała strona). Zatwierdzony etap się zamyka.</li>
+        <li><b>Runda poprawek</b> = jedna zbiorcza lista od jednej osoby. Na opinię 5 dni roboczych, cisza = zatwierdzone.</li>
+        <li><b>Błąd:</b> zawsze gratis. <b>Zmiana zakresu</b> (nowa podstrona, inny styl po akceptacji): wycena i nowy termin przed pracą.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sp">Rozmowa sprzedażowa</h2>
+  <div class="card" style="padding:2.4mm 3.4mm">
+    <b>Zapytaj:</b> co strona ma dać (telefony, zapytania, rezerwacje, sprzedaż)? Czy jest już strona i co z nią nie gra? Ile podstron i czy druga wersja językowa? Czy są teksty, logo, zdjęcia? Na kiedy i kto zatwierdza? Czy potrzebne logowanie, baza lub sklep? Edycja samemu czy opieka za 149 zł? Jaki budżet (&lt; 5 tys., 5–10 tys., 10–20 tys., 20 tys.+)?
+  </div>
+  <div class="card green sp" style="padding:2.4mm 3.4mm">
+    <b>Dobór pakietu:</b> jedna oferta, szybki start → <b>Start</b>. Mała firma, 3–4 podstrony → <b>Podstawa</b> (najlepszy pierwszy wybór). Rozbudowana oferta, dwa języki, edycja samemu → <b>Biznes</b>. Wizerunek i efekt „wow”, 3D → <b>Premium</b>. Logowanie lub sklep → <b>wycena indywidualna</b>.
+  </div>
+
+  <div class="foot"><span>Weturn Studio · weturnstudio.app</span><span>Strona 2 z 3</span></div>
+</section>
+
+<section class="page">
+  <h2>Obiekcje</h2>
+  <div class="two" style="align-items:start">
+    <div>
+      <div class="q"><b>Widziałem strony za 3 000 zł</b><span>To inny produkt: tanie oferty to zwykle szablon z podmienionym logo. My robimy autorski układ, ruch i ścieżkę klienta. Jeśli szablon wystarczy, powiemy to wprost.</span></div>
+      <div class="q"><b>Czy mogę płacić w ratach?</b><span>Tak: 50% na start, 50% przy uruchomieniu. Bez odsetek.</span></div>
+      <div class="q"><b>Nie mam tekstów ani czasu</b><span>Piszemy teksty za klienta, on je zatwierdza pierwszego dnia.</span></div>
+      <div class="q"><b>Nie mam logo ani zdjęć</b><span>Logo podmienimy później (osobne zlecenie, od 1 000 zł). Bez zdjęć robimy typografię, kolor i ruch.</span></div>
+    </div>
+    <div>
+      <div class="q"><b>Ile to naprawdę kosztuje?</b><span>Ceny startowe są na stronie. Dokładną kwotę ustalamy po krótkiej rozmowie, przed pracą, rozpisaną pozycjami.</span></div>
+      <div class="q"><b>Mamy już stronę</b><span>Najpierw audyt: jeśli fundament zdrowy, przeróbka jest tańsza. Jeśli nie, taniej zbudować od nowa.</span></div>
+      <div class="q"><b>Kto się tym zajmie po starcie?</b><span>Opieka 149 zł/mies., rezygnacja w każdej chwili. Klient może też przejąć stronę na własne konta.</span></div>
+      <div class="q"><b>Czy SEO jest w cenie?</b><span>Techniczne tak. Bieżące kampanie SEO to osobna współpraca. Powiedz uczciwie, czy klient jej potrzebuje.</span></div>
+    </div>
+  </div>
+
+  <div class="card sp" style="border-color:#FCA5A5;background:#FEF2F2;padding:2.4mm 3.4mm">
+    <b class="rule">Nie obiecuj:</b> konkretnych wyników sprzedaży (lejek na stronie jest poglądowy) · terminu bez warunku (nasze dni, szybkie odpowiedzi klienta) · podstron i 3D „przy okazji” (200 zł/h) · logo, zdjęć ani kampanii SEO w cenie strony · nieprawdziwych referencji. Pokazuj prawdziwe: portfolio (Ewa Mysłowska, przed i po) i trzy demo koncepcyjne (Blackwood, Wiśniowa, Nokturn), oznaczone jako fikcyjne.
+  </div>
+
+  <h2 class="sp">Słowniczek: co znaczą te słowa</h2>
+  <div class="gl">
+    <div><b>SEO</b>: dopasowanie strony, żeby Google ją znajdował i wysoko pokazywał. <i>Techniczne</i> (w każdym projekcie): szybkie ładowanie, czysta struktura, tytuł i opis w wynikach Google, sensowne nagłówki. <i>Kampanie SEO</i> (osobno): ciągła praca nad pozycją, np. pisanie treści.</div>
+    <div><b>Hosting</b>: serwer, na którym strona działa całą dobę. <b>Domena</b>: adres strony (np. firma.pl), zawsze na klienta. <b>SSL</b>: certyfikat, dzięki któremu adres zaczyna się od https i ma kłódkę.</div>
+    <div><b>Panel edycji (CMS)</b>: prosty panel, w którym klient sam zmienia teksty i zdjęcia, bez programisty. Mają go Biznes i Premium.</div>
+    <div><b>Analityka</b>: statystyki: ilu ludzi wchodzi, skąd i co klika. <b>Ścieżka klienta (lejek)</b>: droga od wejścia na stronę do kontaktu lub zakupu.</div>
+    <div><b>One-pager</b>: strona jednostronicowa, całość na jednym długim ekranie. <b>Copywriting</b>: pisanie tekstów na stronę.</div>
+    <div><b>Mikrointerakcje i ruch</b>: drobne animacje (przyciski, przewijanie), które ożywiają stronę. <b>3D / WebGL</b>: trójwymiarowe sceny w przeglądarce, jak na naszej stronie.</div>
+    <div><b>Kopie zapasowe</b>: zapas strony na wypadek awarii. <b>Monitoring</b>: alarm, gdy strona przestaje działać albo zwalnia.</div>
+    <div><b>Prototyp / propozycje stylu</b>: wizualna wersja strony do zatwierdzenia przed budową. <b>Podgląd</b>: prywatny link do strony przed startem.</div>
+    <div><b>Kontrola jakości (QA)</b>: sprawdzenie szybkości, dostępności i wyglądu na telefonie przed startem. <b>Budżet wydajności</b>: limit „ciężaru” strony, żeby 3D jej nie spowalniało.</div>
+    <div><b>Logo SVG</b>: logo wektorowe, nie traci jakości po powiększeniu. <b>Netto</b>: cena bez VAT, VAT dolicza się na fakturze. <b>Kickoff</b>: start projektu (rozmowa i materiały).</div>
+  </div>
+
+  <div class="card dark sp" style="padding:2.6mm 4mm">
+    <div class="ct"><div><span>Następny krok</span> rozmowa wstępna (~30 min) + formularz wyceny na stronie · odpowiedź w 1 dzień roboczy</div></div>
+    <div class="ct" style="margin-top:1mm"><div><span>Strona</span> weturnstudio.app</div><div><span>E-mail</span> krzysztof@weturnstudio.app</div><div><span>Telefon</span> +48 516 991 588</div></div>
+  </div>
+
+  <div class="foot"><span>Weturn Studio · weturnstudio.app</span><span>Strona 3 z 3 · dokument wewnętrzny</span></div>
+</section>
+
+</body>
+</html>

@@ -311,7 +311,7 @@ export const en = {
       },
       {
         q: `What do you need from us to start?`,
-        a: `Three things: about an hour for the discovery call, a short questionnaire about your business, and your logo and photos. We write all the site's text for you from the questionnaire and the call, and you approve it on day one instead of writing pages yourself. Anything missing at kickoff pauses the clock until it arrives.`,
+        a: `Three things: about 30 minutes for the discovery call, a short questionnaire about your business, and your logo and photos. We write all the site's text for you from the questionnaire and the call, and you approve it on day one instead of writing pages yourself. Anything missing at kickoff pauses the clock until it arrives.`,
       },
       {
         q: `Do you design logos or provide photos?`,
@@ -711,7 +711,7 @@ export const pl: Dictionary = {
       },
       {
         q: `Czego potrzebujecie od nas, żeby zacząć?`,
-        a: `Trzech rzeczy: około godziny na rozmowę wstępną, krótkiej ankiety o Twojej firmie oraz Twojego logo i zdjęć. Wszystkie teksty na stronę piszemy za Ciebie na podstawie ankiety i rozmowy, a Ty zatwierdzasz je pierwszego dnia, zamiast samodzielnie pisać podstrony. Jeśli czegoś brakuje na starcie, zegar staje, dopóki to nie dotrze.`,
+        a: `Trzech rzeczy: około 30 minut na rozmowę wstępną, krótkiej ankiety o Twojej firmie oraz Twojego logo i zdjęć. Wszystkie teksty na stronę piszemy za Ciebie na podstawie ankiety i rozmowy, a Ty zatwierdzasz je pierwszego dnia, zamiast samodzielnie pisać podstrony. Jeśli czegoś brakuje na starcie, zegar staje, dopóki to nie dotrze.`,
       },
       {
         q: `Czy projektujecie logo albo dostarczacie zdjęcia?`,
