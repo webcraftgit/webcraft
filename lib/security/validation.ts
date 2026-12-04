@@ -17,6 +17,9 @@ export const SERVICES = ["video", "print", "other"] as const;
 export const READINESS = ["ready", "partly", "none"] as const;
 export const BUDGETS = ["lt5k", "b5to10k", "b10to20k", "gt20k", "unsure"] as const;
 export const LOCALES = ["pl", "en"] as const;
+/** Price lists (lib/pricing CURRENCIES). No DB column — the contact route
+ *  tags non-PLN inquiries in the stored message. */
+export const CURRENCIES = ["PLN", "USD", "GBP"] as const;
 export const DEVICES = ["mobile", "tablet", "desktop"] as const;
 
 export const EVENT_NAMES = [

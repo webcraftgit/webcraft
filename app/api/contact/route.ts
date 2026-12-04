@@ -3,7 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { clientIp, hashIp } from "@/lib/security/hash";
 import {
-  TIERS, SERVICES, READINESS, BUDGETS, LOCALES, MAX,
+  TIERS, SERVICES, READINESS, BUDGETS, LOCALES, CURRENCIES, MAX,
   oneOf, uuid, str, email, host, utm,
 } from "@/lib/security/validation";
 
@@ -112,7 +112,14 @@ export async function POST(req: Request) {
   // message instead, so the inbox shows what the inquiry is about without a
   // schema migration.
   const service = oneOf(body.service, SERVICES);
-  const storedMessage = service ? `[${service}] ${message}`.slice(0, MAX.message) : message;
+  // Same for the price list the visitor saw (lib/pricing REGIONAL): a USD or
+  // GBP inquiry is tagged so the budget band and the quote are read in that
+  // currency. PLN, the default, carries no tag.
+  const currency = oneOf(body.currency, CURRENCIES);
+  const tags = [service, currency && currency !== "PLN" ? currency : null].filter(Boolean);
+  const storedMessage = tags.length
+    ? `${tags.map((x) => `[${x}]`).join(" ")} ${message}`.slice(0, MAX.message)
+    : message;
 
   const consented = body.analytics_consent === true;
 

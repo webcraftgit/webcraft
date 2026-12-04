@@ -18,6 +18,7 @@ import {
 import { usePathname } from "next/navigation";
 import { DICTS, type Dictionary } from "@/lib/i18n/dictionaries";
 import { typeset } from "@/lib/i18n/typography";
+import { CurrencyProvider } from "@/components/i18n/CurrencyProvider";
 import { LANDINGS, type LandingPath } from "@/lib/seo/landings";
 
 /** What the UI renders: the dictionaries with no-break spaces applied (see
@@ -38,9 +39,11 @@ const LanguageContext = createContext<Ctx | null>(null);
 
 /**
  * First visit, no stored choice: follow the browser. Anyone whose browser
- * lists Polish anywhere gets Polish; everyone else gets English instead of a
- * page they may not read. Crawlers are left on the default so Google keeps
- * rendering the Polish page it indexes (its renderer reports en-US).
+ * lists Polish anywhere gets Polish; everyone else gets English, the
+ * language they are far more likely to read than Polish (until 2026-12 a
+ * German or Spanish browser fell back to Polish). No redirect and no
+ * separate URL: crawlers are left on the default so Google keeps rendering
+ * the Polish page it indexes (its renderer reports en-US).
  */
 function detectLocale(): Locale {
   if (typeof navigator === "undefined") return DEFAULT_LOCALE;
@@ -48,8 +51,7 @@ function detectLocale(): Locale {
     return DEFAULT_LOCALE;
   }
   const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
-  if (langs.some((l) => l?.toLowerCase().startsWith("pl"))) return "pl";
-  return langs.some((l) => l?.toLowerCase().startsWith("en")) ? "en" : DEFAULT_LOCALE;
+  return langs.some((l) => l?.toLowerCase().startsWith("pl")) ? "pl" : "en";
 }
 
 /**
@@ -110,7 +112,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     [locale, setLocale]
   );
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={value}>
+      <CurrencyProvider>{children}</CurrencyProvider>
+    </LanguageContext.Provider>
+  );
 }
 
 function useLanguage(): Ctx {

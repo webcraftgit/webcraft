@@ -2,7 +2,9 @@
 
 import { useReveal } from "@/hooks/useReveal";
 import { cn } from "@/lib/utils";
-import { TIERS, CARE_PLAN, fmt } from "@/lib/pricing";
+import { TIERS, fmt, priceParts, tierPrice, carePlan } from "@/lib/pricing";
+import { useCurrency } from "@/components/i18n/CurrencyProvider";
+import CurrencyToggle from "@/components/i18n/CurrencyToggle";
 import { useT, useLocale } from "@/components/i18n/LanguageProvider";
 
 /**
@@ -23,7 +25,8 @@ export function prefillContact(tierId: string) {
 export default function PricingSection() {
   const t = useT();
   const [locale] = useLocale();
-  const price = (n: number) => fmt(n, locale, t.currency);
+  const [currency] = useCurrency();
+  const price = (n: number) => fmt(n, locale, currency);
   const reveal = useReveal<HTMLDivElement>();
 
   return (
@@ -37,12 +40,15 @@ export default function PricingSection() {
         <h2 data-reveal id="pricing-heading" className="heading-2 max-w-[20ch]">
           {t.pricing.heading}
         </h2>
-        <p data-reveal className="mt-5 max-w-[58ch] text-body text-ink-soft">
-          {t.pricing.intro}
-        </p>
+        <div data-reveal className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-[58ch] text-body text-ink-soft">{t.pricing.intro}</p>
+          <CurrencyToggle className="self-start md:self-auto md:shrink-0" />
+        </div>
 
         <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
-          {TIERS.map((tier) => (
+          {TIERS.map(({ id, highlight }) => ({ id, highlight, ...tierPrice(id, currency) })).map((tier) => {
+            const parts = priceParts(tier.from, locale, currency);
+            return (
             <article
               key={tier.id}
               className={cn(
@@ -83,8 +89,11 @@ export default function PricingSection() {
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 {tier.upTo !== undefined && <span className="text-small text-ink-soft">{t.pricing.from}</span>}
                 <span className="whitespace-nowrap font-display text-[clamp(1.6rem,2vw,2rem)] font-medium leading-none text-brand-300">
-                  {tier.from.toLocaleString(locale === "pl" ? "pl-PL" : "en-US", { useGrouping: "always" })}
-                  <span className="ml-1.5 text-[0.55em] text-brand-300/80">{t.currency}</span>
+                  {parts.prefix}
+                  {parts.number}
+                  {parts.suffix && (
+                    <span className="ml-1.5 text-[0.55em] text-brand-300/80">{parts.suffix}</span>
+                  )}
                 </span>
               </p>
               <p className="mt-1 text-small text-ink-soft">
@@ -125,7 +134,8 @@ export default function PricingSection() {
                 {t.pricing.ctaPrefix} {t.pricing.tiers[tier.id].name}
               </a>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* Key terms. These used to be the second half of a grey footnote
@@ -182,7 +192,7 @@ export default function PricingSection() {
               </p>
               <p className="mt-4">
                 <span className="font-display text-[clamp(1.5rem,2vw,1.8rem)] font-medium text-brand-300">
-                  {price(CARE_PLAN.monthly)}
+                  {price(carePlan(currency))}
                 </span>
                 <span className="text-small text-ink-soft">{t.pricing.care.perMonth}</span>
               </p>
@@ -213,7 +223,7 @@ export default function PricingSection() {
         </aside>
 
         <p data-reveal className="mt-8 max-w-[64ch] text-small leading-relaxed text-ink-soft">
-          {t.pricing.footnote}
+          {t.pricing.taxNote[currency]} {t.pricing.footnote}
         </p>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { DICTS } from "@/lib/i18n/dictionaries";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
-import { CARE_PLAN, TIERS, fmt } from "@/lib/pricing";
+import { CARE_PLAN, TIERS, fmt, fillPrices, minPrice, tierPrice, carePlan, type Currency } from "@/lib/pricing";
 import { CONTACT_EMAIL, CONTACT_PHONE, ORG, SITE_URL } from "@/lib/site";
 import { LANDINGS, LANDING_PATHS, type LandingCopy } from "@/lib/seo/landings";
 import { ABOUT, ABOUT_PATH } from "@/lib/seo/about";
@@ -21,7 +21,7 @@ import { PRIVACY_COPY } from "@/lib/privacy";
  */
 
 const t = DICTS[DEFAULT_LOCALE];
-const c = t.currency;
+const c: Currency = "PLN";
 const L = DEFAULT_LOCALE;
 
 /**
@@ -56,8 +56,23 @@ export function llmsTxt(): string {
     return `- ${d.name} — ${from}${fmt(tier.from, L, c)}${upTo}, ${d.weeks}. ${d.tagline}`;
   }).join("\n");
 
-  const faq = t.faq.items.map((i) => `### ${i.q}\n${i.a}`).join("\n\n");
-  const minFrom = fmt(Math.min(...TIERS.map((x) => x.from)), L, c);
+  const faq = t.faq.items
+    .map((i) => `### ${fillPrices(i.q, L, c)}\n${fillPrices(i.a, L, c)}`)
+    .join("\n\n");
+  const minFrom = fmt(minPrice(c), L, c);
+
+  // The regional lists (lib/pricing REGIONAL), for agents answering a US or UK
+  // user. English, since that is who reads them.
+  const regional = (["USD", "GBP"] as const)
+    .map((cur) => {
+      const list = TIERS.map((tier) => {
+        const p = tierPrice(tier.id, cur);
+        const range = p.upTo === undefined ? fmt(p.from, "en", cur) : `${fmt(p.from, "en", cur)}–${fmt(p.upTo, "en", cur)}`;
+        return `${DICTS.en.pricing.tiers[tier.id].name} ${range}`;
+      }).join(", ");
+      return `- ${cur === "USD" ? "United States and other countries (USD)" : "United Kingdom (GBP)"}: ${list}; ${DICTS.en.pricing.care.title.toLowerCase()} ${fmt(carePlan(cur), "en", cur)}/month.`;
+    })
+    .join("\n");
 
   return `# ${ORG.name}
 
@@ -112,6 +127,13 @@ ${pricing}
 Dokładna wycena powstaje po krótkiej rozmowie wstępnej i jest ustalana PRZED
 startem prac. Podane widełki są typowe dla danego zakresu, nie są gwarancją.
 Możliwa płatność w dwóch ratach: 50% na start, 50% przy uruchomieniu.
+
+### Prices outside Poland
+
+Clients outside Poland are quoted and invoiced in their own currency, from
+these published lists (same scope and terms as above, work in English):
+
+${regional}
 
 ## Proces
 

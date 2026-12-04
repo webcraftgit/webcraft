@@ -49,7 +49,7 @@ export type LandingPath = (typeof LANDING_PATHS)[number];
 const tier = (id: TierId) => TIERS.find((t) => t.id === id)!;
 /** the range tiers always carry an upper bound; Launch and Entry are fixed-price */
 const ranged = (id: Exclude<TierId, "launch" | "entry">) => tier(id) as Tier & { upTo: number };
-const p = (n: number) => fmt(n, "pl", "zł");
+const p = (n: number) => fmt(n, "pl", "PLN");
 const e = (n: number) => fmt(n, "en", "PLN");
 const [L, N, B, S] = [tier("launch"), tier("entry"), ranged("business"), ranged("signature")];
 

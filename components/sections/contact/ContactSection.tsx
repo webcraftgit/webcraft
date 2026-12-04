@@ -6,6 +6,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { cn } from "@/lib/utils";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_E164 } from "@/lib/site";
 import { useT, useLocale } from "@/components/i18n/LanguageProvider";
+import { useCurrency } from "@/components/i18n/CurrencyProvider";
 import { currentAttribution, track } from "@/lib/analytics/track";
 import { email as validEmail } from "@/lib/security/validation";
 import {
@@ -13,6 +14,7 @@ import {
   READINESS_IDS,
   BUDGET_IDS,
   SERVICE_IDS,
+  bandRange,
   estimate,
   fmt,
   type ContentReadiness,
@@ -58,7 +60,8 @@ const isTier = (p: Project | null): p is Tier["id"] =>
 export default function ContactSection() {
   const t = useT();
   const [locale] = useLocale();
-  const price = (n: number) => fmt(n, locale, t.currency);
+  const [currency] = useCurrency();
+  const price = (n: number) => fmt(n, locale, currency);
   const reveal = useReveal<HTMLDivElement>();
   const [project, setProject] = useState<Project | null>(null);
   const [readiness, setReadiness] = useState<ContentReadiness | null>(null);
@@ -87,7 +90,12 @@ export default function ContactSection() {
   }, [status]);
 
   const tier = isTier(project) ? project : null;
-  const range = estimate(tier, readiness);
+  const range = estimate(tier, readiness, currency);
+  const budgetLabel = (b: BudgetBand) => {
+    const band = bandRange(b, locale, currency);
+    if (!band) return t.contact.budgets.unsure;
+    return band.kind === "under" ? t.contact.budgets.under(band.value) : band.value;
+  };
 
   function validate(form: HTMLFormElement): Errors {
     const get = (n: Field) =>
@@ -130,6 +138,7 @@ export default function ContactSection() {
           content_readiness: tier ? readiness : null,
           budget: tier ? null : budget,
           locale,
+          currency,
           // consent-gated; resolves to { analytics_consent:false } when refused
           ...currentAttribution(),
         }),
@@ -340,7 +349,7 @@ export default function ContactSection() {
                         onClick={() => setBudget(budget === b ? null : b)}
                         className={chipCls(budget === b)}
                       >
-                        {t.contact.budgets[b]}
+                        {budgetLabel(b)}
                       </button>
                     ))}
                   </div>

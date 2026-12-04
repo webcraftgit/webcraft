@@ -7,7 +7,8 @@ import { heroScroll } from "@/lib/scroll-state";
 import SceneCanvas from "@/components/three/SceneCanvas";
 import HeroCursorLight from "@/components/ui/HeroCursorLight";
 import { useT, useLocale } from "@/components/i18n/LanguageProvider";
-import { TIERS, fmt } from "@/lib/pricing";
+import { fmt, minPrice } from "@/lib/pricing";
+import { useCurrency } from "@/components/i18n/CurrencyProvider";
 
 /** Ad links open the hero with /?h=<id>. Only ids listed in
  *  dictionaries.hero.variants are honoured, never free text from the URL.
@@ -19,6 +20,7 @@ const readVariant = () => new URLSearchParams(window.location.search).get("h");
 export default function Hero() {
   const t = useT();
   const [locale] = useLocale();
+  const [currency] = useCurrency();
   const param = useSyncExternalStore(subscribeNone, readVariant, () => null);
   const variant =
     param && Object.prototype.hasOwnProperty.call(t.hero.variants, param)
@@ -28,7 +30,7 @@ export default function Hero() {
     ? {
         ...t.hero.variants[variant],
         subtitle: t.hero.variants[variant].subtitle(
-          fmt(Math.min(...TIERS.map((x) => x.from)), locale, t.currency)
+          fmt(minPrice(currency), locale, currency)
         ),
       }
     : { titleA: t.hero.titleA, titleAccent: t.hero.titleAccent, titleEnd: t.hero.titleEnd, subtitle: t.hero.subtitle };

@@ -18,7 +18,7 @@ import type { Locale } from "./config";
  */
 const NBSP = String.fromCharCode(0xa0);
 const UNITS =
-  "zł|PLN|%|dni|dnia|tygodni|tygodnie|tydzień|days?|weeks?|miesięcy|months?|min|ml|lat|years?|butelek|bottles|klientów|clients";
+  "zł|PLN|USD|GBP|%|dni|dnia|tygodni|tygodnie|tydzień|days?|weeks?|miesięcy|months?|min|ml|lat|years?|butelek|bottles|klientów|clients";
 const NUM_GROUP = /(\d) (?=\d{3}(?!\d))/g;
 const NUM_UNIT = new RegExp(`(\\d) (?=(?:${UNITS})(?![\\p{L}]))`, "gu");
 const DASH = / (?=—)/g;

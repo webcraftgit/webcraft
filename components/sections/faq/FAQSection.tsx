@@ -4,7 +4,9 @@ import { useCallback, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useReveal } from "@/hooks/useReveal";
-import { useT } from "@/components/i18n/LanguageProvider";
+import { useT, useLocale } from "@/components/i18n/LanguageProvider";
+import { useCurrency } from "@/components/i18n/CurrencyProvider";
+import { fillPrices } from "@/lib/pricing";
 import { scrollWindowTo } from "@/lib/scroll-to";
 
 /**
@@ -18,7 +20,13 @@ import { scrollWindowTo } from "@/lib/scroll-to";
 
 export default function FAQSection() {
   const t = useT();
-  const FAQS = t.faq.items;
+  const [locale] = useLocale();
+  const [currency] = useCurrency();
+  // answers quote the hourly rate, logo price etc. in the selected currency
+  const FAQS = t.faq.items.map((i) => ({
+    q: fillPrices(i.q, locale, currency),
+    a: fillPrices(i.a, locale, currency),
+  }));
   const reveal = useReveal<HTMLDivElement>();
   // Several answers can be open at once, so people can compare them.
   const [openSet, setOpenSet] = useState<Set<number>>(() => new Set([0]));

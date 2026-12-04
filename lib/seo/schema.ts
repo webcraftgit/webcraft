@@ -28,7 +28,7 @@
  */
 import { DICTS } from "@/lib/i18n/dictionaries";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
-import { CARE_PLAN, TIERS } from "@/lib/pricing";
+import { CARE_PLAN, TIERS, fillPrices } from "@/lib/pricing";
 import { CONTACT_EMAIL, CONTACT_PHONE_E164, ORG, SITE_URL } from "@/lib/site";
 import { abs } from "@/lib/seo/metadata";
 import { LANDINGS, type LandingPath } from "@/lib/seo/landings";
@@ -167,8 +167,8 @@ const faq = {
   inLanguage: lang,
   mainEntity: t.faq.items.map((item) => ({
     "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
+    name: fillPrices(item.q, DEFAULT_LOCALE),
+    acceptedAnswer: { "@type": "Answer", text: fillPrices(item.a, DEFAULT_LOCALE) },
   })),
 };
 

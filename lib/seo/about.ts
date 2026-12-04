@@ -19,7 +19,7 @@ import type { LandingCopy } from "@/lib/seo/landings";
 export const ABOUT_PATH = "/about" as const;
 
 const minFrom = Math.min(...TIERS.map((t) => t.from));
-const p = (n: number) => fmt(n, "pl", "zł");
+const p = (n: number) => fmt(n, "pl", "PLN");
 const e = (n: number) => fmt(n, "en", "PLN");
 
 export const ABOUT: Record<Locale, LandingCopy> = {

@@ -193,7 +193,14 @@ export const en = {
     upToPre: `typically up to`,
     mostProjects: `Most projects`,
     ctaPrefix: `Start with`,
-    footnote: `All prices are net (excl. VAT). Launch and Essentials are flat prices. For Business and Signature the price is a real starting point, not bait, and the range shows where projects of that scope typically land.`,
+    footnote: `Launch and Essentials are flat prices. For Business and Signature the price is a real starting point, not bait, and the range shows where projects of that scope typically land.`,
+    /** First sentence of the footnote, per currency: Polish prices are net of
+     *  VAT; the USD and GBP lists are invoiced in that currency. */
+    taxNote: {
+      PLN: `All prices are net (excl. VAT).`,
+      USD: `All prices are in US dollars and invoiced in USD.`,
+      GBP: `All prices are in British pounds and invoiced in GBP.`,
+    },
     /** Key terms, pulled out of the footnote so they are not missed. */
     terms: [
       {
@@ -283,10 +290,10 @@ export const en = {
       },
       {
         q: `What does a project cost?`,
-        a: `Published starting prices are right above in the pricing section. The exact number is fixed after a short discovery call, before any work starts, and the quote is itemized so you can trim scope instead of quality. Work outside the package, like an extra page, is billed at 200 zł/h and always quoted before we start, so there are no surprises on the invoice.`,
+        a: `Published starting prices are right above in the pricing section. The exact number is fixed after a short discovery call, before any work starts, and the quote is itemized so you can trim scope instead of quality. Work outside the package, like an extra page, is billed at {hourly}/h and always quoted before we start, so there are no surprises on the invoice.`,
       },
       {
-        q: `Why does this cost more than the 3 000 PLN websites I've seen?`,
+        q: `Why does this cost more than the {cheapSite} websites I've seen?`,
         a: `Because it's a different product. Most cheap offers are a pre-made template with your logo and text dropped in. That's fast, and fine if it's all you need. What you see on this site is custom: the layout, motion, 3D and the whole funnel are designed around your business, not a theme's. That takes real design and build time, which is what you're paying for. If a template is genuinely the right call for you, we'll tell you and point you somewhere cheaper rather than sell you something you don't need.`,
       },
       {
@@ -315,7 +322,7 @@ export const en = {
       },
       {
         q: `Do you design logos or provide photos?`,
-        a: `Not as part of a website project. Logo design is always a separate project (from 1 000 zł) with its own quote and its own timeline, and it never counts toward your website's delivery window. If you don't have a logo yet, we can launch with your business name set in the site's typeface and swap the logo in later. Photos always come from you: your own, a photographer's, or stock you've licensed. No photos at all? We design the site around type, color and motion instead.`,
+        a: `Not as part of a website project. Logo design is always a separate project (from {logoFrom}) with its own quote and its own timeline, and it never counts toward your website's delivery window. If you don't have a logo yet, we can launch with your business name set in the site's typeface and swap the logo in later. Photos always come from you: your own, a photographer's, or stock you've licensed. No photos at all? We design the site around type, color and motion instead.`,
       },
     ],
   },
@@ -371,10 +378,7 @@ export const en = {
       partly: `includes finishing your content with you`,
     },
     budgets: {
-      lt5k: `under 5 000 PLN`,
-      b5to10k: `5–10 000 PLN`,
-      b10to20k: `10–20 000 PLN`,
-      gt20k: `20 000+ PLN`,
+      under: (x: string) => `under ${x}`,
       unsure: `Not sure yet`,
     },
   },
@@ -409,7 +413,7 @@ export const en = {
     always: `Always on`,
     settingsLink: `Cookie settings`,
   },
-  currency: `PLN`,
+  currencyLabel: `Currency`,
   /** Browser-tab titles per path, applied client-side when the language is
    *  switched (server metadata is always Polish — see lib/i18n/config). */
   titles: {
@@ -594,7 +598,12 @@ export const pl: Dictionary = {
     upToPre: `zwykle do`,
     mostProjects: `Najczęściej wybierane`,
     ctaPrefix: `Zacznij od`,
-    footnote: `Wszystkie ceny są cenami netto. Start i Podstawa mają stałą cenę. W pakietach Biznes i Premium cena to realny punkt startowy, nie przynęta, a przedział pokazuje, gdzie zwykle zamykają się projekty o takim zakresie.`,
+    footnote: `Start i Podstawa mają stałą cenę. W pakietach Biznes i Premium cena to realny punkt startowy, nie przynęta, a przedział pokazuje, gdzie zwykle zamykają się projekty o takim zakresie.`,
+    taxNote: {
+      PLN: `Wszystkie ceny są cenami netto.`,
+      USD: `Ceny podajemy w dolarach amerykańskich, fakturujemy w USD.`,
+      GBP: `Ceny podajemy w funtach brytyjskich, fakturujemy w GBP.`,
+    },
     terms: [
       {
         title: `Stała wycena przed startem prac`,
@@ -683,10 +692,10 @@ export const pl: Dictionary = {
       },
       {
         q: `Ile kosztuje projekt?`,
-        a: `Ceny startowe znajdziesz powyżej, w sekcji cennika. Dokładną kwotę ustalamy po krótkiej rozmowie wstępnej, przed rozpoczęciem prac, a wycena jest rozpisana pozycjami, żebyś mógł ciąć zakres, a nie jakość. Prace spoza pakietu, np. dodatkową podstronę, rozliczamy po 200 zł/h i zawsze wyceniamy przed rozpoczęciem, więc faktura Cię nie zaskoczy.`,
+        a: `Ceny startowe znajdziesz powyżej, w sekcji cennika. Dokładną kwotę ustalamy po krótkiej rozmowie wstępnej, przed rozpoczęciem prac, a wycena jest rozpisana pozycjami, żebyś mógł ciąć zakres, a nie jakość. Prace spoza pakietu, np. dodatkową podstronę, rozliczamy po {hourly}/h i zawsze wyceniamy przed rozpoczęciem, więc faktura Cię nie zaskoczy.`,
       },
       {
-        q: `Dlaczego to kosztuje więcej niż strony za 3 000 zł, które widziałem?`,
+        q: `Dlaczego to kosztuje więcej niż strony za {cheapSite}, które widziałem?`,
         a: `Bo to inny produkt. Większość tanich ofert to gotowy szablon z podmienionym logo i tekstem. To szybkie rozwiązanie i w porządku, jeśli tyle Ci wystarczy. To, co widzisz na tej stronie, jest autorskie: układ, ruch, 3D i całą ścieżkę klienta projektujemy wokół Twojego biznesu, a nie wokół motywu. To wymaga realnej pracy projektowej i programistycznej, i właśnie za nią płacisz. Jeśli szablon naprawdę jest dla Ciebie właściwym wyborem, powiemy to wprost i wskażemy coś tańszego, zamiast sprzedawać Ci coś, czego nie potrzebujesz.`,
       },
       {
@@ -715,7 +724,7 @@ export const pl: Dictionary = {
       },
       {
         q: `Czy projektujecie logo albo dostarczacie zdjęcia?`,
-        a: `Nie w ramach projektu strony. Projekt logo to zawsze osobne zlecenie (od 1 000 zł) z własną wyceną i własnym harmonogramem, które nigdy nie wlicza się do terminu realizacji strony. Jeśli nie masz jeszcze logo, możemy uruchomić stronę z nazwą firmy złożoną krojem pisma strony i podmienić ją na logo później. Zdjęcia zawsze dostarczasz Ty: własne, od fotografa albo licencjonowane zdjęcia stockowe. Nie masz żadnych zdjęć? Projektujemy stronę opartą na typografii, kolorze i ruchu.`,
+        a: `Nie w ramach projektu strony. Projekt logo to zawsze osobne zlecenie (od {logoFrom}) z własną wyceną i własnym harmonogramem, które nigdy nie wlicza się do terminu realizacji strony. Jeśli nie masz jeszcze logo, możemy uruchomić stronę z nazwą firmy złożoną krojem pisma strony i podmienić ją na logo później. Zdjęcia zawsze dostarczasz Ty: własne, od fotografa albo licencjonowane zdjęcia stockowe. Nie masz żadnych zdjęć? Projektujemy stronę opartą na typografii, kolorze i ruchu.`,
       },
     ],
   },
@@ -770,10 +779,7 @@ export const pl: Dictionary = {
       partly: `obejmuje dokończenie Twoich treści razem z Tobą`,
     },
     budgets: {
-      lt5k: `poniżej 5 000 zł`,
-      b5to10k: `5–10 000 zł`,
-      b10to20k: `10–20 000 zł`,
-      gt20k: `20 000+ zł`,
+      under: (x: string) => `poniżej ${x}`,
       unsure: `Jeszcze nie wiem`,
     },
   },
@@ -808,7 +814,7 @@ export const pl: Dictionary = {
     always: `Zawsze włączone`,
     settingsLink: `Ustawienia plików cookie`,
   },
-  currency: `zł`,
+  currencyLabel: `Waluta`,
   titles: {
     "/": `Tworzenie stron internetowych Warszawa | Weturn`,
     "/privacy": `Polityka prywatności | Weturn`,
