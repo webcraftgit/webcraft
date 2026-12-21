@@ -68,6 +68,26 @@ export default function BeforeAfter({ c, footer }: { c: CaseCopy; footer?: React
   /** phone only: which of the two screens is showing */
   const [side, setSide] = useState<"before" | "after">("after");
   const [failed, setFailed] = useState(false);
+  const [phone, setPhone] = useState(false);
+  /** phone on "before": the old page is not played, and no scroll is held for it */
+  const capped = phone && side === "before";
+  const cappedRef = useRef(false);
+  cappedRef.current = capped;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setPhone(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  // The held range appears or disappears with the cap: re-measure and re-place the bar.
+  useEffect(() => {
+    if (capped) setPlaying(false);
+    ScrollTrigger.refresh();
+    engine.current?.setPos(trigger.current?.progress ?? 0);
+  }, [capped]);
 
   // Frames: fetched around the current position, decoded at display size into a small cache, painted on a canvas.
   useEffect(() => {
@@ -191,7 +211,7 @@ export default function BeforeAfter({ c, footer }: { c: CaseCopy; footer?: React
 
     engine.current = {
       setPos(p) {
-        pos = Math.min(1, Math.max(0, p));
+        pos = cappedRef.current ? 0 : Math.min(1, Math.max(0, p));
         const y = pos * E.end;
         // the old page travels the same distance, until it runs out of page
         if (oldPage.current) oldPage.current.style.transform = `translate3d(0,${((-Math.min(OLD_MAX, y) / E.old.height) * 100).toFixed(3)}%,0)`;
@@ -472,7 +492,7 @@ export default function BeforeAfter({ c, footer }: { c: CaseCopy; footer?: React
         {footer && <div className="mt-5 flex justify-center">{footer}</div>}
         </div>
         {/* The scroll that plays it. A real element, not padding: a sticky box only travels inside its parent's content box. */}
-        <div aria-hidden style={{ height: "300svh" }} className="motion-reduce:hidden" />
+        <div aria-hidden style={{ height: capped ? 0 : "300svh" }} className="motion-reduce:hidden" />
       </div>
 
     </div>
