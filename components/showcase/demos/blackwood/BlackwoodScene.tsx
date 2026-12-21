@@ -14,7 +14,7 @@ import {
   ToneMapping,
   Vignette,
 } from "@react-three/postprocessing";
-import { BlendFunction, Effect, EffectPass, ToneMappingMode, type DepthOfFieldEffect } from "postprocessing";
+import { BlendFunction, Effect, ToneMappingMode, type DepthOfFieldEffect } from "postprocessing";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { damp, damp3 } from "maath/easing";
 import * as THREE from "three";
@@ -335,6 +335,7 @@ function addMacroVariation(mat: THREE.Material) {
 }
 
 function Floor({ full }: { full: boolean }) {
+  const isMobile = useIsMobile();
   const [diff, nor, rough] = useTexture([
     "/textures/dark_planks/diff_2k.webp",
     "/textures/dark_planks/nor_gl_1k.webp",
@@ -348,10 +349,10 @@ function Floor({ full }: { full: boolean }) {
       // CP4_47: Poly Haven dark_wooden_planks, authored as a 2 x 2 m tile —
       // same true scale as the stones it replaces. 26m / 2m = 13.
       t.repeat.set(13, 13);
-      t.anisotropy = 16;
+      t.anisotropy = isMobile ? 4 : 16; // camera looks down at the floor: 4x is indistinguishable on a phone
       t.needsUpdate = true;
     });
-  }, [diff, nor, rough]);
+  }, [diff, nor, rough, isMobile]);
 
   const normalScale = useMemo(() => new THREE.Vector2(1, 1), []);
   const matRef = (m: THREE.Material | null) => {
@@ -851,16 +852,23 @@ function Lantern({
       if (name.includes("glass")) {
         // transmission + opacity 0.4 made the globe vanish, leaving the cage
         // reading as line art. Soot-tinted, slightly rough glass instead.
+        // PERF: no `transmission`. three renders the whole opaque scene a second
+        // time (plus mipmaps) every frame a transmissive mesh is on screen, and
+        // transmission is the white-island bug on D3D11 (see CP4_67). A thin
+        // alpha-blended shell reads the same at lantern size: a faint warm tint
+        // plus env reflections, with the flame and cage seen through it.
         m.material = new THREE.MeshPhysicalMaterial({
-          color: "#fff1dc",
-          transmission: 1,
+          color: "#e9c9a0",
           ior: 1.5,
           roughness: 0.12,
-          thickness: 0.004,
-          attenuationColor: new THREE.Color("#8a5a2c"),
-          attenuationDistance: 0.05,
+          transparent: true,
+          opacity: 0.22,
+          depthWrite: false,
+          clearcoat: 1,
+          clearcoatRoughness: 0.08,
           envMapIntensity: 1.4,
         });
+        m.renderOrder = 2;
       } else if (name.includes("flame")) {
         // HDR colour, well above 1.0 → this is what the bloom pass keys on
         m.material = new THREE.MeshBasicMaterial({
@@ -979,6 +987,7 @@ function BrickWall({
    *  its shadow, feathered at the ends and above the top plate. */
   behindRack?: boolean;
 }) {
+  const isMobile = useIsMobile();
   const [diff, nor, rough] = useTexture([
     "/textures/brick_wall/diff_1k.webp",
     "/textures/brick_wall/nor_gl_1k.webp",
@@ -988,10 +997,10 @@ function BrickWall({
     diff.colorSpace = THREE.SRGBColorSpace;
     [diff, nor, rough].forEach((t) => {
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      t.anisotropy = 8;
+      t.anisotropy = isMobile ? 4 : 8;
       t.needsUpdate = true;
     });
-  }, [diff, nor, rough]);
+  }, [diff, nor, rough, isMobile]);
   // repeat in the GEOMETRY, so both walls share the same three textures
   const geo = useMemo(() => {
     const g = new THREE.PlaneGeometry(w, h);
@@ -1718,10 +1727,13 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
     );
   }
 }
-function useSaturationPass(camera: THREE.Camera, saturation: number) {
-  const pass = useMemo(() => new EffectPass(camera, new SaturationEffect(saturation)), [camera, saturation]);
-  useEffect(() => () => pass.dispose(), [pass]);
-  return pass;
+/** An Effect, not an EffectPass: as a child of <EffectComposer> it is merged into
+ *  the same full-screen pass as tone mapping, contrast and vignette instead of
+ *  costing a pass of its own. */
+function useSaturationEffect(saturation: number) {
+  const effect = useMemo(() => new SaturationEffect(saturation), [saturation]);
+  useEffect(() => () => effect.dispose(), [effect]);
+  return effect;
 }
 
 function Post({ progress, tier }: { progress?: MutableRefObject<number>; tier: Tier }) {
@@ -1729,7 +1741,7 @@ function Post({ progress, tier }: { progress?: MutableRefObject<number>; tier: T
   const dof = useRef<DepthOfFieldEffect>(null);
   const chroma = useMemo(() => new THREE.Vector2(LOOK.chroma, LOOK.chroma), []);
   const target = useMemo(() => new THREE.Vector3(...HERO), []);
-  const sat = useSaturationPass(camera, LOOK.saturation);
+  const sat = useSaturationEffect(LOOK.saturation);
   useFrame(({ gl }) => {
     // by DISTANCE to the bottle, not by scroll: blur follows what is on screen
     const d = camera.position.distanceTo(target);
