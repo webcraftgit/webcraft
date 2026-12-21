@@ -92,7 +92,7 @@ export default function ServiceCard({ service, active, index }: Props) {
       transition={reduced ? { duration: 0 } : { duration: 0.35 }}
       /* max-w-[72%] on mobile is the inscribed square of the circle: any line
          inside it clears the rim at every height, whatever the language. */
-      className="mt-3 w-full max-w-[72%] md:mt-7 md:max-w-none"
+      className="mt-2 w-full max-w-[72%] md:mt-7 md:max-w-none"
     >
       <h3 className="font-display text-body font-medium leading-tight text-ink md:text-[clamp(1.25rem,2vw,1.7rem)]">
         {service.title}
@@ -139,7 +139,7 @@ export default function ServiceCard({ service, active, index }: Props) {
           "metal-card metal-disc relative flex aspect-square w-full flex-col items-center overflow-hidden rounded-full text-center",
           // mobile: icon high, copy reading down from it, inside the inscribed
           // column so no line can ever reach the rim
-          "justify-start px-[14%] pt-[15%]",
+          "justify-start px-[14%] pt-[8%]",
           // md+: the original centred composition, untouched
           "md:justify-center md:px-[12%] md:pt-0"
         )}
