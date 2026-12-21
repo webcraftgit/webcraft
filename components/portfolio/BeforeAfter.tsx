@@ -82,12 +82,20 @@ export default function BeforeAfter({ c, footer }: { c: CaseCopy; footer?: React
     return () => mq.removeEventListener("change", on);
   }, []);
 
-  // The held range appears or disappears with the cap: re-measure and re-place the bar.
+  /** phone "before": its own, shorter held scroll, as long as the old page's travel at the size it is shown */
+  const [beforeH, setBeforeH] = useState(900);
+  useEffect(() => {
+    if (!capped) return;
+    const w = holder.current?.clientWidth ?? 360;
+    setBeforeH(Math.round(Math.max(480, Math.min(2400, OLD_MAX * (w / E.old.width)))));
+  }, [capped]);
+
+  // The held range changes with the side: re-measure and re-place whatever is shown.
   useEffect(() => {
     if (capped) setPlaying(false);
     ScrollTrigger.refresh();
     engine.current?.setPos(trigger.current?.progress ?? 0);
-  }, [capped]);
+  }, [capped, beforeH]);
 
   // Frames: fetched around the current position, decoded at display size into a small cache, painted on a canvas.
   useEffect(() => {
@@ -211,7 +219,12 @@ export default function BeforeAfter({ c, footer }: { c: CaseCopy; footer?: React
 
     engine.current = {
       setPos(p) {
-        pos = cappedRef.current ? 0 : Math.min(1, Math.max(0, p));
+        pos = Math.min(1, Math.max(0, p));
+        // phone "before": the whole held scroll walks the old page, nothing else moves
+        if (cappedRef.current) {
+          if (oldPage.current) oldPage.current.style.transform = `translate3d(0,${((-pos * OLD_MAX) / E.old.height * 100).toFixed(3)}%,0)`;
+          return;
+        }
         const y = pos * E.end;
         // the old page travels the same distance, until it runs out of page
         if (oldPage.current) oldPage.current.style.transform = `translate3d(0,${((-Math.min(OLD_MAX, y) / E.old.height) * 100).toFixed(3)}%,0)`;
@@ -407,7 +420,7 @@ export default function BeforeAfter({ c, footer }: { c: CaseCopy; footer?: React
             </Screen>
           </div>
 
-          <div className="mt-2 flex items-center gap-2 md:gap-3">
+          <div className={cn("mt-2 flex items-center gap-2 md:gap-3", capped && "hidden")}>
             <button
               type="button"
               data-play
@@ -492,7 +505,7 @@ export default function BeforeAfter({ c, footer }: { c: CaseCopy; footer?: React
         {footer && <div className="mt-5 flex justify-center">{footer}</div>}
         </div>
         {/* The scroll that plays it. A real element, not padding: a sticky box only travels inside its parent's content box. */}
-        <div aria-hidden style={{ height: capped ? 0 : "300svh" }} className="motion-reduce:hidden" />
+        <div aria-hidden style={{ height: capped ? beforeH : "300svh" }} className="motion-reduce:hidden" />
       </div>
 
     </div>
