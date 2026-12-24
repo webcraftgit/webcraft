@@ -4,7 +4,7 @@ import { CARE_PLAN, TIERS, fmt, fillPrices, minPrice, tierPrice, carePlan, type 
 import { CONTACT_EMAIL, CONTACT_PHONE, ORG, SITE_URL } from "@/lib/site";
 import { LANDINGS, LANDING_PATHS, type LandingCopy } from "@/lib/seo/landings";
 import { ABOUT, ABOUT_PATH } from "@/lib/seo/about";
-import { PORTFOLIO, PORTFOLIO_PATH } from "@/lib/seo/portfolio";
+import { CASE_URL, PORTFOLIO, PORTFOLIO_PATH } from "@/lib/seo/portfolio";
 import { PRIVACY_COPY } from "@/lib/privacy";
 
 /**
@@ -176,6 +176,12 @@ export function landingMarkdown(copy: LandingCopy): string {
         `## ${s.h}`,
         ...(s.list ? [s.list.map((li) => `- ${li}`).join("\n")] : []),
         ...(s.p ?? []),
+        ...(s.table
+          ? [[s.table.head, s.table.head.map(() => "---"), ...s.table.rows].map((r) => `| ${r.join(" | ")} |`).join("\n")]
+          : []),
+        ...(s.links
+          ? [s.links.map((l) => `- [${l.label}](${l.href.startsWith("/") ? SITE_URL + l.href : l.href})`).join("\n")]
+          : []),
       ].join("\n\n")
     )
     .join("\n\n");
@@ -211,7 +217,11 @@ ${p.case.summary}
 
 Etapy nowej strony: ${p.case.stages.join(", ")}.
 
-${p.case.before}: [${p.case.beforeCaption}](https://ewamyslowska.pl/)
+### ${p.story.heading}
+
+${p.story.body.join("\n\n")}
+
+[${p.story.link}](${CASE_URL})
 
 ## ${p.nextHeading}
 

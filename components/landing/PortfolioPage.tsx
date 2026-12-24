@@ -5,7 +5,7 @@ import { useLocale } from "@/components/i18n/LanguageProvider";
 import Footer from "@/components/layout/Footer";
 import BeforeAfter from "@/components/portfolio/BeforeAfter";
 import { useReveal } from "@/hooks/useReveal";
-import { PORTFOLIO } from "@/lib/seo/portfolio";
+import { CASE_URL, PORTFOLIO } from "@/lib/seo/portfolio";
 
 /**
  * /portfolio (outline 2026-11-03; first case 2026-11-14).
@@ -27,6 +27,23 @@ export default function PortfolioPage() {
 
         <section aria-label={c.workHeading} className="container-x">
           <BeforeAfter c={c.case} />
+        </section>
+
+        <section className="container-x pt-[clamp(56px,7vw,96px)]">
+          <h2 className="font-display text-title font-medium text-ink">{c.story.heading}</h2>
+          <div className="mt-4 max-w-[64ch] space-y-3 leading-relaxed text-ink-soft">
+            {c.story.body.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
+          <a
+            href={CASE_URL}
+            target="_blank"
+            rel="noopener"
+            className="mt-3 inline-flex min-h-[44px] items-center text-brand-300 underline decoration-brand-500/30 underline-offset-4 hover:text-brand-400"
+          >
+            {c.story.link}
+          </a>
         </section>
 
         <section className="container-x pb-[clamp(96px,12vw,160px)] pt-[clamp(72px,9vw,120px)]">

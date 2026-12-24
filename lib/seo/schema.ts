@@ -32,6 +32,7 @@ import { CARE_PLAN, TIERS, fillPrices } from "@/lib/pricing";
 import { CONTACT_EMAIL, CONTACT_PHONE_E164, ORG, SITE_URL } from "@/lib/site";
 import { abs } from "@/lib/seo/metadata";
 import { LANDINGS, type LandingPath } from "@/lib/seo/landings";
+import { CASE_URL, PORTFOLIO, PORTFOLIO_PATH } from "@/lib/seo/portfolio";
 import { ABOUT, ABOUT_PATH } from "@/lib/seo/about";
 
 const t = DICTS[DEFAULT_LOCALE];
@@ -158,8 +159,8 @@ const services = [
  * FAQPage, straight from faq.items. These answers are the most quotable
  * material on the site — they are specific, honest and answer questions people
  * genuinely type ("how long does a site take", "why does this cost more than
- * 3 000 zł"). That makes them the best candidates for rich results and for
- * being cited by an answer engine.
+ * 3 000 zł"). Google dropped FAQ rich results on 2026-05-07, so this earns no
+ * extra space there; it is kept because it is accurate and costs nothing.
  */
 const faq = {
   "@type": "FAQPage",
@@ -220,6 +221,29 @@ export const aboutGraph = {
       inLanguage: lang,
       isPartOf: { "@id": ID.site },
       about: { "@id": ID.org },
+    },
+  ],
+};
+
+export const portfolioGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    website,
+    {
+      "@type": "CollectionPage",
+      url: abs(PORTFOLIO_PATH),
+      name: PORTFOLIO[lang].h1,
+      description: PORTFOLIO[lang].description,
+      inLanguage: lang,
+      isPartOf: { "@id": ID.site },
+      about: { "@id": ID.org },
+      mainEntity: {
+        "@type": "WebSite",
+        name: PORTFOLIO[lang].case.title,
+        url: CASE_URL,
+        creator: { "@id": ID.org },
+      },
     },
   ],
 };

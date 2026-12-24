@@ -1,11 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useReveal } from "@/hooks/useReveal";
 import { cn } from "@/lib/utils";
 import { TIERS, fmt, priceParts, tierPrice, carePlan } from "@/lib/pricing";
 import { useCurrency } from "@/components/i18n/CurrencyProvider";
 import CurrencyToggle from "@/components/i18n/CurrencyToggle";
 import { useT, useLocale } from "@/components/i18n/LanguageProvider";
+import { LANDINGS } from "@/lib/seo/landings";
+
+const COST_GUIDE = "/ile-kosztuje-strona-internetowa" as const;
 
 /**
  * Pricing (CP4.2) — four transparent tiers at our standard prices.
@@ -225,6 +229,15 @@ export default function PricingSection() {
         <p data-reveal className="mt-8 max-w-[64ch] text-small leading-relaxed text-ink-soft">
           {t.pricing.taxNote[currency]} {t.pricing.footnote}
         </p>
+        {/* the guide quotes PLN, so it is only offered beside the PLN list */}
+        {currency === "PLN" && (
+          <Link
+            href={COST_GUIDE}
+            className="mt-2 inline-flex min-h-[44px] items-center text-small text-brand-300 underline decoration-brand-500/30 underline-offset-4 hover:text-brand-400"
+          >
+            {LANDINGS[COST_GUIDE][locale].h1}
+          </Link>
+        )}
       </div>
     </section>
   );

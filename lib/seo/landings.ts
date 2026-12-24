@@ -20,7 +20,15 @@
 import { CARE_PLAN, TIERS, fmt, type Tier, type TierId } from "@/lib/pricing";
 import type { Locale } from "@/lib/i18n/config";
 
-export type LandingSection = { h: string; p?: string[]; list?: string[] };
+export type LandingSection = {
+  h: string;
+  p?: string[];
+  list?: string[];
+  /** first column is the row header */
+  table?: { head: string[]; rows: string[][] };
+  /** internal paths or full external URLs (sources) */
+  links?: { href: string; label: string }[];
+};
 export type LandingCopy = {
   /** Server <title> (pl) and the client-side tab title (en). */
   title: string;
@@ -46,12 +54,30 @@ export const LANDING_PATHS = [
 ] as const;
 export type LandingPath = (typeof LANDING_PATHS)[number];
 
+/** Date each page's copy last changed in a way a reader would notice; feeds
+ *  the sitemap. Bump it with the copy, not on every deploy. */
+export const LANDING_UPDATED: Record<LandingPath, string> = {
+  "/strony-internetowe": "2026-12-24",
+  "/opieka-nad-strona": "2026-10-08",
+  "/ile-kosztuje-strona-internetowa": "2026-12-24",
+};
+
 const tier = (id: TierId) => TIERS.find((t) => t.id === id)!;
 /** the range tiers always carry an upper bound; Launch and Entry are fixed-price */
 const ranged = (id: Exclude<TierId, "launch" | "entry">) => tier(id) as Tier & { upTo: number };
 const p = (n: number) => fmt(n, "pl", "PLN");
 const e = (n: number) => fmt(n, "en", "PLN");
 const [L, N, B, S] = [tier("launch"), tier("entry"), ranged("business"), ranged("signature")];
+/** the build plus twelve months of the optional care plan */
+const firstYear = (t: Tier) => t.from + 12 * CARE_PLAN.monthly;
+
+/** Published market prices quoted in the cost guide, checked 2026-12-24.
+ *  Re-check the pages before changing or re-dating any of these numbers. */
+const SOURCES = {
+  orange: "https://www.orange.pl/poradnik-dla-firm/transformacja-cyfrowa/ile-kosztuje-strona-internetowa-dla-firmy/",
+  onePage: "https://cenauslug.pl/firma-i-biuro/stworzenie-strony-wizytowki-one-page",
+  business: "https://cenauslug.pl/firma-i-biuro/stworzenie-firmowej-strony-internetowej-do-5-podstron",
+};
 
 export const LANDINGS: Record<LandingPath, Record<Locale, LandingCopy>> = {
   "/strony-internetowe": {
@@ -101,6 +127,16 @@ export const LANDINGS: Record<LandingPath, Record<Locale, LandingCopy>> = {
           h: "Dla kogo",
           p: [
             "Dla firm usługowych, gabinetów, sklepów i marek, które chcą, żeby strona realnie przynosiła zapytania, a nie tylko była. Pracujemy zdalnie z klientami z Warszawy i całej Polski, po polsku i po angielsku.",
+          ],
+        },
+        {
+          h: "Zobacz, jak to wygląda w praktyce",
+          p: [
+            "W portfolio pokazujemy stronę pisarki Ewy Mysłowskiej przed zmianą i po niej. Nowa strona działa pod adresem ewamyslowska.pl, więc możesz ją sprawdzić na własnym telefonie.",
+          ],
+          links: [
+            { href: "/portfolio", label: "Portfolio: strona pisarki przed i po" },
+            { href: "/ile-kosztuje-strona-internetowa", label: "Ile kosztuje strona internetowa dla firmy" },
           ],
         },
       ],
@@ -174,6 +210,16 @@ export const LANDINGS: Record<LandingPath, Record<Locale, LandingCopy>> = {
           h: "Who it's for",
           p: [
             "Service businesses, clinics, shops and brands that want their website to bring in inquiries, not just exist. We work remotely with clients in Warsaw and across Poland, in Polish and English.",
+          ],
+        },
+        {
+          h: "See it in practice",
+          p: [
+            "Our portfolio shows author Ewa Mysłowska's website before and after. The new site is live at ewamyslowska.pl, so you can try it on your own phone.",
+          ],
+          links: [
+            { href: "/portfolio", label: "Portfolio: an author's website, before and after" },
+            { href: "/ile-kosztuje-strona-internetowa", label: "How much a business website costs" },
           ],
         },
       ],
@@ -308,13 +354,74 @@ export const LANDINGS: Record<LandingPath, Record<Locale, LandingCopy>> = {
 
   "/ile-kosztuje-strona-internetowa": {
     pl: {
-      title: "Ile kosztuje strona internetowa w 2026? Cennik | Weturn Studio",
-      description: `Ile kosztuje strona internetowa dla firmy: od czego zależy cena, szablon czy projekt indywidualny, ukryte koszty. Nasze ceny: od ${p(L.from)} do ${p(S.upTo)}.`,
+      title: "Ile kosztuje strona internetowa dla firmy? Cennik | Weturn",
+      description: `Cennik stron internetowych: one page ${p(L.from)}, strona firmowa do 4 podstron ${p(N.from)} netto. Porównanie z cenami rynkowymi i koszt pierwszego roku.`,
       label: "Ile kosztuje strona internetowa",
       eyebrow: "Poradnik · Cennik stron www",
-      h1: "Ile kosztuje strona internetowa?",
+      h1: "Ile kosztuje strona internetowa dla firmy?",
       intro: `Krótka odpowiedź: strona firmowa zbudowana indywidualnie kosztuje u nas od ${p(L.from)} (jednostronicowy pakiet Start w stałej cenie) do ok. ${p(S.upTo)} za rozbudowaną stronę z grafiką 3D. Poniżej wyjaśniamy, od czego zależy cena i na co uważać przy porównywaniu ofert.`,
       sections: [
+        {
+          h: "Cennik stron internetowych w Weturn",
+          table: {
+            head: ["Rodzaj strony", "Cena netto", "Termin"],
+            rows: [
+              ["Start: strona one page", p(L.from), "1 tydzień"],
+              ["Podstawa: strona firmowa do 4 podstron", p(N.from), "ok. 1 tydzień"],
+              ["Biznes: do 7 podstron, 2 języki, panel edycji", `od ${p(B.from)}, zwykle do ${p(B.upTo)}`, "2 tygodnie"],
+              ["Premium: wszystko z Biznes i sceny 3D", `od ${p(S.from)}, zwykle do ${p(S.upTo)}`, "2 tygodnie"],
+              ["Opieka po starcie (opcjonalnie)", `${p(CARE_PLAN.monthly)}/mies.`, "co miesiąc"],
+            ],
+          },
+          p: ["Start i Podstawa mają stałą cenę. Dokładną wycenę pozostałych pakietów ustalamy po krótkiej rozmowie, przed rozpoczęciem prac."],
+          links: [{ href: "/strony-internetowe", label: "Co zawierają pakiety i jak wygląda współpraca" }],
+        },
+        {
+          h: "Ile kosztują strony na rynku",
+          p: [
+            "Dla porównania zebraliśmy kwoty, które publikują inni. To szacunki, a nie oferty, i nie zawsze podają, czy cena jest netto. Zakres też bywa różny, dlatego porównuj to, co jest w cenie, a nie samą kwotę.",
+            `Nasz Start za ${p(L.from)} jest droższy niż średnia za one page z tabeli, ale obejmuje indywidualny projekt i napisanie tekstów. Podstawa za ${p(N.from)} jest blisko średniej za małą stronę firmową.`,
+          ],
+          table: {
+            head: ["Rodzaj strony", "Cena rynkowa", "Źródło"],
+            rows: [
+              ["One page u freelancera", "od 1 500 zł", "Orange, 12.2025"],
+              ["One page w agencji", "ok. 2 500–4 500 zł", "Orange, 12.2025"],
+              ["One page, średnia z 10 ofert", "2 570 zł", "CenaUsług, 10.2026"],
+              ["Mała strona firmowa, średnia z 8 ofert", "6 000 zł", "CenaUsług, 06.2026"],
+              ["Strona z 5–8 podstronami", "ok. 4 500–9 000 zł", "Orange, 12.2025"],
+              ["Strona z dedykowanymi funkcjami", "powyżej 12 000 zł", "Orange, 12.2025"],
+            ],
+          },
+          links: [
+            { href: SOURCES.orange, label: "Źródło: poradnik Orange dla firm" },
+            { href: SOURCES.onePage, label: "Źródło: CenaUsług, one page" },
+            { href: SOURCES.business, label: "Źródło: CenaUsług, strona firmowa" },
+          ],
+        },
+        {
+          h: "Ile kosztuje strona one page",
+          p: [
+            `Strona one page to jedna przewijana strona z ofertą, dowodami i kontaktem. U nas kosztuje ${p(L.from)} netto i jest w tym projekt, teksty, formularz kontaktowy i analityka. Tańsza oferta może być w porządku, ale sprawdź, czy obejmuje teksty i indywidualny projekt.`,
+            "One page wystarczy, gdy sprzedajesz jedną usługę albo zbierasz zapytania z jednej kampanii. Gdy masz kilka różnych usług, lepsza będzie strona z podstronami: każda usługa dostaje własny adres, który Google może pokazać na inne zapytanie.",
+          ],
+        },
+        {
+          h: "Ile kosztuje strona przez pierwszy rok",
+          p: [
+            `Cena budowy to nie wszystko, bo strona potrzebuje hostingu i aktualizacji. Poniżej koszt budowy z 12 miesiącami naszej opieki po ${p(CARE_PLAN.monthly)}. Opieka jest opcjonalna, a opłaty za domenę ta tabela nie obejmuje.`,
+          ],
+          table: {
+            head: ["Pakiet", "Budowa netto", "Budowa i 12 miesięcy opieki"],
+            rows: [
+              ["Start", p(L.from), p(firstYear(L))],
+              ["Podstawa", p(N.from), p(firstYear(N))],
+              ["Biznes", `od ${p(B.from)}`, `od ${p(firstYear(B))}`],
+              ["Premium", `od ${p(S.from)}`, `od ${p(firstYear(S))}`],
+            ],
+          },
+          links: [{ href: "/opieka-nad-strona", label: "Co obejmuje opieka nad stroną" }],
+        },
         {
           h: "Od czego zależy cena strony",
           list: [
@@ -329,19 +436,6 @@ export const LANDINGS: Record<LandingPath, Record<Locale, LandingCopy>> = {
           h: "Szablon czy projekt indywidualny",
           p: [
             "Najtańsze oferty to zwykle gotowy szablon z podmienionym logo i tekstem. To szybkie rozwiązanie i bywa w porządku, jeśli potrzebujesz tylko wizytówki w sieci. Strona projektowana indywidualnie kosztuje więcej, bo układ, teksty i ścieżka klienta powstają wokół Twojego biznesu. Jeśli szablon naprawdę wystarczy, powiemy to wprost.",
-          ],
-        },
-        {
-          h: "Nasze ceny",
-          list: [
-            `Start (strona jednostronicowa, stały zakres): ${p(L.from)}, 1 tydzień`,
-            `Podstawa (do 4 podstron, stały zakres): ${p(N.from)}, ok. 1 tydzień`,
-            `Biznes (do 7 podstron, 2 języki, panel edycji): od ${p(B.from)}, zwykle do ${p(B.upTo)}, 2 tygodnie`,
-            `Premium (wszystko z Biznes + sceny 3D): od ${p(S.from)}, zwykle do ${p(S.upTo)}, 2 tygodnie`,
-            `Opieka nad stroną po starcie: ${p(CARE_PLAN.monthly)}/mies., opcjonalnie`,
-          ],
-          p: [
-            `Ceny netto. Dokładna, stała wycena powstaje po krótkiej rozmowie, przed rozpoczęciem prac.`,
           ],
         },
         {
@@ -376,13 +470,74 @@ export const LANDINGS: Record<LandingPath, Record<Locale, LandingCopy>> = {
       relatedHeading: "Zobacz też",
     },
     en: {
-      title: "How much does a website cost in 2026? | Weturn Studio",
+      title: "How much does a business website cost? | Weturn Studio",
       description: `What a business website costs: what drives the price, template vs custom, hidden costs. Our prices: from ${e(L.from)} to ${e(S.upTo)}.`,
       label: "How much does a website cost",
       eyebrow: "Guide · Website pricing",
-      h1: "How much does a website cost?",
+      h1: "How much does a business website cost?",
       intro: `Short answer: a custom-built business website costs from ${e(L.from)} (the single-page Launch package, at a fixed price) to about ${e(S.upTo)} for a full site with 3D graphics. Below is what drives the price and what to watch for when comparing quotes.`,
       sections: [
+        {
+          h: "Our website prices",
+          table: {
+            head: ["Type of site", "Net price", "Timeline"],
+            rows: [
+              ["Launch: one-page site", e(L.from), "1 week"],
+              ["Essentials: business site, up to 4 pages", e(N.from), "about 1 week"],
+              ["Business: up to 7 pages, 2 languages, editing panel", `from ${e(B.from)}, typically up to ${e(B.upTo)}`, "2 weeks"],
+              ["Signature: everything in Business plus 3D scenes", `from ${e(S.from)}, typically up to ${e(S.upTo)}`, "2 weeks"],
+              ["Care after launch (optional)", `${e(CARE_PLAN.monthly)}/month`, "monthly"],
+            ],
+          },
+          p: ["Launch and Essentials are fixed prices. For the other packages we set the exact quote after a short call, before any work starts."],
+          links: [{ href: "/strony-internetowe", label: "What the packages include and how we work" }],
+        },
+        {
+          h: "What websites cost on the Polish market",
+          p: [
+            "For comparison, here are figures others publish. They are estimates, not offers, and don't always say whether the price is net. Scope varies too, so compare what is included, not just the number.",
+            `Our Launch package at ${e(L.from)} costs more than the one-page average in the table, but it includes a custom design and copywriting. Essentials at ${e(N.from)} is close to the average for a small business site.`,
+          ],
+          table: {
+            head: ["Type of site", "Market price", "Source"],
+            rows: [
+              ["One page, freelancer", "from 1,500 PLN", "Orange, 12.2025"],
+              ["One page, agency", "about 2,500–4,500 PLN", "Orange, 12.2025"],
+              ["One page, average of 10 offers", "2,570 PLN", "CenaUsług, 10.2026"],
+              ["Small business site, average of 8 offers", "6,000 PLN", "CenaUsług, 06.2026"],
+              ["Site with 5–8 subpages", "about 4,500–9,000 PLN", "Orange, 12.2025"],
+              ["Site with custom features", "over 12,000 PLN", "Orange, 12.2025"],
+            ],
+          },
+          links: [
+            { href: SOURCES.orange, label: "Source: Orange business guide" },
+            { href: SOURCES.onePage, label: "Source: CenaUsług, one page" },
+            { href: SOURCES.business, label: "Source: CenaUsług, business site" },
+          ],
+        },
+        {
+          h: "How much a one-page site costs",
+          p: [
+            `A one-page site is a single scrolling page with your offer, proof and contact details. Ours costs ${e(L.from)} net, including design, copy, a contact form and analytics. A cheaper offer can be fine, but check whether it covers copywriting and a custom design.`,
+            "One page is enough when you sell a single service or collect inquiries from one campaign. With several different services, a site with subpages works better: each service gets its own address that Google can show for a different search.",
+          ],
+        },
+        {
+          h: "What a website costs in its first year",
+          p: [
+            `The build isn't the whole cost, because a site needs hosting and updates. Below is the build plus 12 months of our care plan at ${e(CARE_PLAN.monthly)}. Care is optional, and this table doesn't include the domain fee.`,
+          ],
+          table: {
+            head: ["Package", "Build, net", "Build and 12 months of care"],
+            rows: [
+              ["Launch", e(L.from), e(firstYear(L))],
+              ["Essentials", e(N.from), e(firstYear(N))],
+              ["Business", `from ${e(B.from)}`, `from ${e(firstYear(B))}`],
+              ["Signature", `from ${e(S.from)}`, `from ${e(firstYear(S))}`],
+            ],
+          },
+          links: [{ href: "/opieka-nad-strona", label: "What website care covers" }],
+        },
         {
           h: "What drives the price",
           list: [
@@ -397,18 +552,6 @@ export const LANDINGS: Record<LandingPath, Record<Locale, LandingCopy>> = {
           h: "Template or custom",
           p: [
             "The cheapest offers are usually a pre-made template with your logo and text dropped in. That's fast, and fine if you only need a business card online. A custom site costs more because the layout, copy and customer path are built around your business. If a template genuinely is enough, we'll tell you.",
-          ],
-        },
-        {
-          h: "Our prices",
-          list: [
-            `Launch (single page, fixed scope): ${e(L.from)}, 1 week`,
-            `Business (up to 7 pages, 2 languages, editing panel): from ${e(B.from)}, typically up to ${e(B.upTo)}, 2 weeks`,
-            `Signature (everything in Business + 3D scenes): from ${e(S.from)}, typically up to ${e(S.upTo)}, 2 weeks`,
-            `Care plan after launch: ${e(CARE_PLAN.monthly)}/month, optional`,
-          ],
-          p: [
-            `Net prices (excl. VAT). The exact fixed quote comes after a short call, before any work starts.`,
           ],
         },
         {

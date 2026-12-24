@@ -417,7 +417,7 @@ export const en = {
   /** Browser-tab titles per path, applied client-side when the language is
    *  switched (server metadata is always Polish — see lib/i18n/config). */
   titles: {
-    "/": `Website design & development, Warsaw | Weturn`,
+    "/": `Website design & development, Warsaw | Weturn Studio`,
     "/privacy": `Privacy policy | Weturn`,
   } as Record<string, string>,
 };
@@ -816,7 +816,7 @@ export const pl: Dictionary = {
   },
   currencyLabel: `Waluta`,
   titles: {
-    "/": `Tworzenie stron internetowych Warszawa | Weturn`,
+    "/": `Tworzenie stron internetowych Warszawa | Weturn Studio`,
     "/privacy": `Polityka prywatności | Weturn`,
   },
 };

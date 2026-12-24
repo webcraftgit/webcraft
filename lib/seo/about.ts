@@ -17,6 +17,8 @@ import type { Locale } from "@/lib/i18n/config";
 import type { LandingCopy } from "@/lib/seo/landings";
 
 export const ABOUT_PATH = "/about" as const;
+/** Bump with the copy; feeds the sitemap. */
+export const ABOUT_UPDATED = "2026-11-17";
 
 const minFrom = Math.min(...TIERS.map((t) => t.from));
 const p = (n: number) => fmt(n, "pl", "PLN");
@@ -62,6 +64,7 @@ export const ABOUT: Record<Locale, LandingCopy> = {
         p: [
           `Studio jest nowe. Strony w sekcji „Demo” to koncepcyjne projekty fikcyjnych marek, zbudowane jako pokaz możliwości, a nie realizacje dla klientów. Nie publikujemy opinii ani ocen, bo nie wymyślamy referencji.`,
         ],
+        links: [{ href: "/portfolio", label: "Prawdziwą realizację znajdziesz w portfolio" }],
       },
     ],
     faqHeading: "Krótko o nas",
@@ -119,6 +122,7 @@ export const ABOUT: Record<Locale, LandingCopy> = {
         p: [
           `The studio is new. The sites in the “Showcase” section are concept builds for fictional brands, made to show what we can do, not client work. We publish no reviews or ratings, because we don't invent testimonials.`,
         ],
+        links: [{ href: "/portfolio", label: "See a real project in our portfolio" }],
       },
     ],
     faqHeading: "About us, briefly",

@@ -6,6 +6,7 @@ import { useLocale, useT } from "@/components/i18n/LanguageProvider";
 import { useConsent } from "@/components/analytics/ConsentProvider";
 import { LANDINGS, LANDING_PATHS } from "@/lib/seo/landings";
 import { ABOUT, ABOUT_PATH } from "@/lib/seo/about";
+import { PORTFOLIO_PATH } from "@/lib/seo/portfolio";
 
 /**
  * Footer (CP4.2 minimal → CP5-i18n → CP6-backend).
@@ -16,7 +17,8 @@ import { ABOUT, ABOUT_PATH } from "@/lib/seo/about";
  */
 const LINKS = [
   { key: "services", href: "/#services" },
-  { key: "portfolio", href: "/#portfolio" },
+  // the page, not the home section: this is the site-wide crawlable link to it
+  { key: "portfolio", href: PORTFOLIO_PATH },
   { key: "showcase", href: "/#showcase" },
   { key: "process", href: "/#process" },
   { key: "pricing", href: "/#pricing" },

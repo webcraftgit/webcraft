@@ -5,6 +5,7 @@ import { useLocale } from "@/components/i18n/LanguageProvider";
 import Footer from "@/components/layout/Footer";
 import { LANDINGS, LANDING_PATHS, type LandingPath } from "@/lib/seo/landings";
 import { ABOUT, ABOUT_PATH } from "@/lib/seo/about";
+import { PORTFOLIO, PORTFOLIO_PATH } from "@/lib/seo/portfolio";
 
 /**
  * Shared layout for the indexable landing pages (SEO pass, 2026-10-01).
@@ -48,6 +49,44 @@ export default function LandingPage({ path }: { path: LandingPath | typeof ABOUT
                     {para}
                   </p>
                 ))}
+                {s.table && (
+                  <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={s.h}>
+                    <table className="w-full border-collapse text-left text-small sm:text-ui">
+                      <thead>
+                        <tr className="border-b border-white/15 text-ink">
+                          {s.table.head.map((h) => (
+                            <th key={h} scope="col" className="py-3 pr-3 sm:pr-4 font-medium">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.map(([first, ...rest]) => (
+                          <tr key={first} className="border-b border-white/10 align-top text-ink-soft">
+                            <th scope="row" className="py-3 pr-3 sm:pr-4 font-normal text-ink">{first}</th>
+                            {rest.map((cell, i) => (
+                              <td key={i} className="py-3 pr-3 sm:pr-4 tabular-nums">{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {s.links && (
+                  <ul className="mt-3 flex flex-col">
+                    {s.links.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          {...(l.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })}
+                          className="inline-flex min-h-[44px] items-center text-brand-300 underline decoration-brand-500/30 underline-offset-4 hover:text-brand-400"
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </section>
             ))}
           </div>
@@ -88,6 +127,14 @@ export default function LandingPage({ path }: { path: LandingPath | typeof ABOUT
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={PORTFOLIO_PATH}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--glass-border-hover)] px-5 text-ui text-ink hover:bg-[rgba(56,189,248,0.08)]"
+                >
+                  {PORTFOLIO[locale].h1}
+                </Link>
+              </li>
             </ul>
           </nav>
         </article>
